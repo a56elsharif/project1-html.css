@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registration Page</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="card">
+
+    <h1>Registration Form</h1>
+
+    <form id="regForm" action="/register" method="post" enctype="multipart/form-data" novalidate>
+      <input type="hidden" id="userId" name="userId" value="">
+
+      <div class="field">
+        <label for="firstName"><i class="fa fa-user"></i> First Name <span class="small">*</span></label>
+        <input id="firstName" name="firstName" type="text" required placeholder="First Name">
+      </div>
+
+      <div class="field">
+        <label for="lastName"><i class="fa fa-user"></i> Last Name <span class="small">*</span></label>
+        <input id="lastName" name="lastName" type="text" required placeholder="Last Name">
+      </div>
+
+      <div class="field">
+        <label for="email"><i class="fa fa-envelope"></i> Email <span class="small">*</span></label>
+        <input id="email" name="email" type="email" required placeholder="example@mail.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="birthDate"><i class="fa fa-calendar"></i> Birth Date</label>
+        <input id="birthDate" name="birthDate" type="date" max="">
+      </div>
+
+      <div class="field">
+        <label for="password"><i class="fa fa-lock"></i> Password <span class="small">*</span></label>
+        <input id="password" name="password" type="password" required minlength="6" autocomplete="new-password"
+          placeholder="6+ characters">
+        <div class="hint">At least 6 characters</div>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword"><i class="fa fa-lock"></i> Repeat Password <span class="small">*</span></label>
+        <input id="confirmPassword" name="confirmPassword" type="password" required placeholder="Repeat password">
+        <div id="pwMsg" class="hint"></div>
+      </div>
+
+      <div class="field">
+        <label for="faculty"><i class="fa fa-graduation-cap"></i> Faculty</label>
+        <select id="faculty" name="faculty">
+          <option value="">-- Select faculty --</option>
+          <option value="commerce">Commerce</option>
+          <option value="science">Science</option>
+          <option value="engineering">Engineering</option>
+          <option value="arts">Arts</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="picture"><i class="fa fa-image"></i> User Picture</label>
+        <input id="picture" name="picture" type="file" accept="image/*">
+        <div class="hint">Allowed: images only. Max 2 MB</div>
+      </div>
+
+      <div class="field">
+        <label>Preview</label>
+        <div class="inline-row">
+          <img id="imgPreview" class="img-preview" alt="No image selected" src="">
+          <div id="imgInfo" class="small hint">No file</div>
+        </div>
+      </div>
+
+      <fieldset class="full">
+        <legend><i class="fa fa-venus-mars"></i> Gender</legend>
+        <div class="inline-row">
+          <label><input type="radio" name="gender" value="male"> Male</label>
+          <label><input type="radio" name="gender" value="female"> Female</label>
+          <label><input type="radio" name="gender" value="other"> Other</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="full">
+        <legend><i class="fa fa-heart"></i> Interests</legend>
+        <div class="inline-row">
+          <label><input type="checkbox" name="interests" value="programming"> Programming</label>
+          <label><input type="checkbox" name="interests" value="reading"> Reading</label>
+          <label><input type="checkbox" name="interests" value="swimming"> Swimming</label>
+          <label><input type="checkbox" name="interests" value="music"> Music</label>
+        </div>
+      </fieldset>
+
+      <div class="field full">
+        <label for="about"><i class="fa fa-comment"></i> About you</label>
+        <textarea id="about" name="about" placeholder="Tell us about yourself..."></textarea>
+      </div>
+
+      <div class="field full">
+        <label><input id="terms" name="terms" type="checkbox" required> I agree to terms</label>
+        <div id="termsMsg" class="hint">You must accept terms to register</div>
+      </div>
+
+      <div class="full actions">
+        <button type="reset" id="resetBtn">Reset</button>
+        <button type="submit" id="submitBtn">Submit</button>
+      </div>
+
+      <div id="formMessage" class="full small" aria-live="polite"></div>
+    </form>
+  </div>
+</body>
+
+</html>
